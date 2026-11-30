@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef } from 'react';
 import ProgressIndicator from './ProgressIndicator';
+import { getStepComponent } from './stepRegistry';
 import { useWizard } from './WizardContext';
 
 function StepLoadingFallback() {
@@ -71,7 +72,7 @@ function WizardContainer() {
     return () => clearTimeout(timer);
   }, [currentStepId]);
 
-  const ActiveStepComponent = currentStep?.component;
+  const ActiveStepComponent = getStepComponent(currentStepId);
 
   return (
     <div className="min-h-screen bg-slate-50">

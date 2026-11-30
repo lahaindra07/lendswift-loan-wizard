@@ -14,7 +14,7 @@ import {
 import { LOAN_LIMITS, LOAN_PURPOSES } from '../../schemas/step1Schema';
 import { getPurgedEmploymentFields } from '../../schemas/step5Schema';
 import { validatePAN } from '../../utils/validators';
-import { getActiveSteps } from './stepRegistry';
+import { getActiveSteps } from './stepMetadata';
 
 const WizardContext = createContext(null);
 
